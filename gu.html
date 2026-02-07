@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=414, height=896, initial-scale=1.0">
+<title>BUBU Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    width: 414px;
+    height: 896px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffe4ec, #fce7f3);
+    font-family: 'Comic Sans MS', cursive;
+    position: relative;
+  }
+
+  /* Pastel drifting clouds */
+  .cloud-bg {
+    position: absolute;
+    width: 200px;
+    height: 80px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 100px;
+    top: 10%;
+    animation: drift 40s linear infinite;
+    filter: blur(2px);
+  }
+
+  .cloud-bg::before,
+  .cloud-bg::after {
+    content: "";
+    position: absolute;
+    background: rgba(255,255,255,0.6);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    top: -40px;
+  }
+
+  .cloud-bg::after {
+    width: 120px;
+    height: 120px;
+    left: 80px;
+    top: -60px;
+  }
+
+  @keyframes drift {
+    from { left: -220px; }
+    to { left: 450px; }
+  }
+
+  .page {
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+  }
+
+  .active {
+    display: flex;
+  }
+
+  h1, h2 {
+    color: #ff2f68;
+    margin-bottom: 25px;
+  }
+
+  button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    margin: 10px;
+    cursor: pointer;
+    position: absolute;
+  }
+
+  /* vibration effect */
+  button:hover,
+  button:active {
+    animation: vibrate 0.2s infinite;
+  }
+
+  @keyframes vibrate {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-2px); }
+    100% { transform: translateX(0); }
+  }
+
+  .yes {
+    background: #ff2f68;
+    color: white;
+    position: static;
+  }
+
+  .run {
+    background: #ddd;
+    color: #555;
+  }
+
+  /* Bubble messages */
+  .bubble {
+    position: absolute;
+    background: rgba(255,255,255,0.9);
+    padding: 14px 20px;
+    border-radius: 30px;
+    color: #ff2f68;
+    animation: float 6s ease-in-out forwards;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  @keyframes float {
+    0% { opacity: 0; transform: scale(0.8); }
+    20% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: translateY(-40px); }
+  }
+
+  /* Heart shower */
+  .heart {
+    position: absolute;
+    top: -30px;
+    font-size: 24px;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(950px);
+      opacity: 0;
+    }
+  }
+
+  /* Final cloud */
+  .final-cloud {
+    background: #fff0f6;
+    padding: 30px;
+    border-radius: 50px;
+    font-size: 22px;
+    color: #ff2f68;
+    animation: pop 1s ease-out forwards;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- clouds -->
+<div class="cloud-bg" style="top:15%; animation-delay:0s;"></div>
+<div class="cloud-bg" style="top:35%; animation-delay:10s;"></div>
+<div class="cloud-bg" style="top:55%; animation-delay:20s;"></div>
+
+<!-- music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>BUBU 💕<br>WILL YOU BE MY VALENTINE???</h1>
+  <button class="yes" onclick="goPage(2)">YES 💘</button>
+  <button class="run" id="noBtn">NO 🙃</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <button class="yes" onclick="goPage(3)">next 💞</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>pkka to? ✔️</h2>
+  <button class="yes" onclick="goPage(4)">haaaaa 😌</button>
+  <button class="run" id="run1">na 😝</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h2>chere jabi na to? 🥺</h2>
+  <button class="run" id="run2">ha 😏</button>
+  <button class="yes" onclick="goPage(5)">naaaaa 💖</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="final-cloud">
+    thik ache ☁️💞<br><br>
+    <b>Tui amar valentine ebar theke 💖</b>
+  </div>
+</div>
+
+<script>
+  const tease = ["hehe nope 😜", "almost 😏", "try again 😝"];
+  const noBtn = document.getElementById("noBtn");
+
+  function move(btn, changeText=false) {
+    btn.style.left = Math.random() * 280 + "px";
+    btn.style.top = Math.random() * 650 + "px";
+    if (changeText) {
+      btn.innerText = tease[Math.floor(Math.random() * tease.length)];
+    }
+  }
+
+  noBtn.addEventListener("mouseover", () => move(noBtn,true));
+  noBtn.addEventListener("touchstart", () => move(noBtn,true));
+
+  ["run1","run2"].forEach(id => {
+    const b = document.getElementById(id);
+    b.addEventListener("mouseover", () => move(b));
+    b.addEventListener("touchstart", () => move(b));
+  });
+
+  function goPage(n) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page"+n).classList.add("active");
+
+    if (n === 2) {
+      document.getElementById("music").play();
+      setInterval(createBubble, 900);
+      setInterval(createHeart, 300);
+    }
+  }
+
+  const messages = [
+    "i love you the mosttt 💖",
+    "you are the best 🥹",
+    "mwahhhhhhhhhhh 😘",
+    "you are mine 😌",
+    "i knew it 💕"
+  ];
+
+  function createBubble() {
+    const b = document.createElement("div");
+    b.className = "bubble";
+    b.innerText = messages[Math.floor(Math.random() * messages.length)];
+    b.style.left = Math.random() * 260 + "px";
+    b.style.top = Math.random() * 700 + "px";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 6000);
+  }
+
+  function createHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "💖";
+    h.style.left = Math.random() * 414 + "px";
+    h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+</script>
+
+</body>
+</html>
